@@ -13,7 +13,6 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 import de.szut.pms.employee.EmployeeNotFoundException;
 import de.szut.pms.employee.EmployeeServiceException;
-import de.szut.pms.hello.HelloNotFoundException;
 import de.szut.pms.project.EmployeeQualificationNotFoundException;
 import de.szut.pms.project.ProjectAssignmentConflictException;
 import de.szut.pms.project.ProjectNotFoundException;
@@ -31,14 +30,6 @@ import de.szut.pms.customer.CustomerNotFoundException;
 @RestControllerAdvice
 @Order(Ordered.HIGHEST_PRECEDENCE)
 public class ApiExceptionHandler {
-
-    @ExceptionHandler(HelloNotFoundException.class)
-    public ProblemDetail handleNotFound(HelloNotFoundException ex) {
-        ProblemDetail problem =
-                ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, ex.getMessage());
-        problem.setTitle("Nicht gefunden");
-        return problem;
-    }
 
     @ExceptionHandler(ProjectNotFoundException.class)
     public ProblemDetail handleProjectNotFound(ProjectNotFoundException ex) {
